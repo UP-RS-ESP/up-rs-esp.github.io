@@ -1,5 +1,17 @@
 # /_data/authors.yml
 
+
+Khin San Wai:
+  name        : "Khin San Wai"
+  bio         : "MSc Student"
+  location    : "University of Potsdam"
+  avatar      : "/images/KhinSanWai.jpg"
+  links:
+    - label: "Email"
+      icon: "fas fa-fw fa-envelope-square"
+      url: "mailto:khin.san@uni-potsdam.de"
+
+
 Paul Schrepel:
   name        : "Paul Schrepel"
   bio         : "MSc Student"
