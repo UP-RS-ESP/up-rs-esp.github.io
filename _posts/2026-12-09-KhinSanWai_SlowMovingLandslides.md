@@ -19,7 +19,7 @@ tags:
 
 Using 15 Sentinel-2 image pairs spanning six to eight years, this study tests whether block matching can detect slow-moving landslides in densely vegetated north-central Venezuela.
 
-*This internship was supervised by Prof. Dr. Bodo Bookhagen.*
+*This internship was supervised by Prof. Dr. Bodo Bookhagen and Florian Leder.*
 
 # Introduction
 
@@ -101,7 +101,7 @@ Dr. Aljoscha Rheinwalt provided the Numba CUDA block matching code as part of th
 
 The final parameters chosen for this project are an oversampling factor (osp) of 7, a block width of 181 m (127 osp pixels) and a search radius of 10 m (7 osp pixels). A block width of 181 m was chosen to get fewer false matches in a vegetated area like the study area, because a larger block covers more texture. The search radius depends on the maximum detectable landslide velocity and on the computing time. Searching ±7 osp pixels means 1 native pixel (10 m) in each direction, so with the longest time gap of 8 years, the maximum detectable velocity is 10 m / 8 yr = 1.25 m/yr per direction (1.67 m/yr for the shortest pairs of 6 years). Searching ±7 osp pixels already took at least one hour for each image pair in the study area. To save computing time, a search radius larger than 7 osp pixels was therefore not used (see below).
 
-#### Choosing oversampling factor 7
+#### Why oversampling factor 7?
 
 To choose a suitable oversampling factor, a small test was run on a forest area that is assumed to be stable. As the test area is stable, the displacement should be zero, so any displacement found there is noise. Different osp values (5, 7 and 10) were tested with the same block and search size on the ground (181 m and 10 m) to find out from which osp on a finer step stops reducing the noise.
 
@@ -147,9 +147,7 @@ NAOF2 = cos(at1) + sin(at1) + cos(at2) + sin(at2)
 
 Finally, because NAOF2 always lies between −2√2 and +2√2, the output is mapped to uint16 for the GPU:
 
-$$
-N_{\text{uint16}} = 1 + \frac{N + 2\sqrt{2}}{4\sqrt{2}} \cdot 65534 \qquad (1)
-$$
+$$N_{\text{uint16}} = 1 + \frac{N + 2\sqrt{2}}{4\sqrt{2}} \cdot 65534 \qquad (1)$$
 
 In TerraTrack, a 1-D kernel was used to detect horizontal edges. However, OpenCV 4.13.0 (cv2.filter2D) reads a 1-D kernel as a column, so it behaves as a vertical kernel, and the horizontal direction was never measured in TerraTrack. In this project, the convolve function from scipy.ndimage was used instead, so that all four directions are actually considered. [Figure 3](#Figure3) shows an image before and after the NAOF2 orientation filter.
 
