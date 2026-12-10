@@ -1,5 +1,16 @@
 # /_data/authors.yml
 
+Paul Schrepel:
+  name        : "Paul Schrepel"
+  bio         : "MSc Student"
+  location    : "University of Potsdam"
+  avatar      : "/images/PaulSchrepel.jpg"
+  links:
+    - label: "Email"
+      icon: "fas fa-fw fa-envelope-square"
+      url: "mailto:paul.schrepel@uni-potsdam.de"
+
+
 Gal Bdolach:
   name        : "Gal Bdolach"
   bio         : "MSc Student"
