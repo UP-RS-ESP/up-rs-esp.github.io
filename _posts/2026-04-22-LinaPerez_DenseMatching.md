@@ -16,6 +16,9 @@ tags:
   - pixel trackings
   - CAndes
 ---
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
 
 UAV photogrammetry enables detailed monitoring of landslide evolution, but comparing multi-temporal data remains challenging. Using the Rosas landslide in Colombia, this study tests image-based methods and shows that their performance depends strongly on deformation style.
 

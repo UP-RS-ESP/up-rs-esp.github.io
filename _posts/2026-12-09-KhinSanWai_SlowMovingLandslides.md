@@ -17,6 +17,10 @@ tags:
   - Sentinel-2
 ---
 
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
 Using 15 Sentinel-2 image pairs spanning six to eight years, this study tests whether block matching can detect slow-moving landslides in densely vegetated north-central Venezuela.
 
 *This internship was supervised by Prof. Dr. Bodo Bookhagen and Florian Leder.*
